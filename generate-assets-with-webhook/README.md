@@ -1,5 +1,7 @@
 ## Automating Asset Generation with the Midjourney API (using webhook)
 
+> **The old Midjourney API has ended.** The Midjourney API of useapi.net that worked through your own Discord account ended on June 24, 2026. Midjourney V8.2 and Niji V7 images now work through our PixVerse API, with vary and upscale: see [Midjourney API: How to Make Midjourney Images from Code](https://useapi.net/docs/articles/midjourney-api) and [POST /images/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-images-create#midjourney-images). You need a PixVerse plan, Standard or higher, and no Midjourney subscription or Discord. The code and the steps below are kept as they were, for the ended API.
+
 ### Introduction
 
 If you are a designer, a game developer, or simply experimenting with [Midjourney](https://midjourney.com) and want to create a large number of [/imagine](https://docs.midjourney.com/) generations based on your ideas, it may be very tedious and time-consuming to do so manually.
