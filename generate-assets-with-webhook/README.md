@@ -1,6 +1,6 @@
 ## Automating Asset Generation with the Midjourney API (using webhook)
 
-> **The old Midjourney API has ended.** The Midjourney API of useapi.net that worked through your own Discord account ended on June 24, 2026. Midjourney V8.2 and Niji V7 images now work through our PixVerse API, with vary and upscale: see [Midjourney API: How to Make Midjourney Images from Code](https://useapi.net/docs/articles/midjourney-api) and [POST /images/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-images-create#midjourney-images). You need a PixVerse plan, Standard or higher, and no Midjourney subscription or Discord. The code and the steps below are kept as they were, for the ended API.
+> **The old Midjourney API has ended.** The Midjourney API of useapi.net that worked through your own Discord account ended on June 24, 2026. Midjourney V8.2 and Niji V7 images now work through our PixVerse API, with vary and upscale: see [Midjourney API: How to Make Midjourney Images from Code](https://useapi.net/docs/articles/midjourney-api?utm_source=github.com&utm_medium=referral&utm_campaign=examples) and [POST /images/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=examples#midjourney-images). You need a PixVerse plan, Standard or higher, and no Midjourney subscription or Discord. The code and the steps below are kept as they were, for the ended API.
 
 ### Introduction
 
@@ -16,18 +16,18 @@ This article explains how to use a `webhook` to retrieve generated results and h
 
 ### Setup 
 
-We will use the Midjourney API provided by [useapi.net](https://useapi.net) to interact with Midjourney.
+We will use the Midjourney API provided by [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to interact with Midjourney.
 
 To get started, you'll need a Discord account with an active [Midjourney subscription](https://docs.midjourney.com/). The $10 Basic Plan will suffice.
 
-Follow these [simple steps](https://useapi.net/docs/start-here/setup-midjourney) to:
+Follow these [simple steps](https://useapi.net/docs/start-here/setup-midjourney?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to:
 
-- Configure your Midjourney account (one-time) via [POST /accounts](https://useapi.net/docs/api-midjourney-v3/post-midjourney-accounts).
-- Obtain your [useapi.net](https://useapi.net) API token, referred to in this article as `token`. [Verify useapi.net API access](https://useapi.net/docs/start-here/setup-useapi#verify-useapinet-api-access).
+- Configure your Midjourney account (one-time) via [POST /accounts](https://useapi.net/docs/api-midjourney-v3/post-midjourney-accounts?utm_source=github.com&utm_medium=referral&utm_campaign=examples).
+- Obtain your [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples) API token, referred to in this article as `token`. [Verify useapi.net API access](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=examples#check-your-token).
 
 With the Midjourney API v3 the channel is optional — when omitted the API auto-selects a configured channel with available capacity. Set `USEAPI_CHANNEL` only to pin requests to a specific channel.
 
-Useapi.net provides an easy way to experiment with all API endpoints without writing any code. Check the `Try It` section at the end of each document page, such as [jobs/imagine](https://useapi.net/docs/api-midjourney-v3/post-midjourney-jobs-imagine#try-it).
+Useapi.net provides an easy way to experiment with all API endpoints without writing any code. Check the `Try It` section at the end of each document page, such as [jobs/imagine](https://useapi.net/docs/api-midjourney-v3/post-midjourney-jobs-imagine?utm_source=github.com&utm_medium=referral&utm_campaign=examples#try-it).
 
 For your convenience, we have published all the [code](https://github.com/useapi/examples/tree/main/generate-assets-with-webhook) used in this article. You can choose between JavaScript and Python examples. Clone this repository locally and use it as a starting point for your experiments.
 
@@ -71,7 +71,7 @@ USEAPI_TOKEN="useapi API token" NGROK_AUTHTOKEN="ngrok authtoken" python3 ./exam
 
 Execute it from the command line like this: `./example.sh` and observe the magic of the API. We have previously created a [YouTube video](https://youtu.be/SIiPnTJ9SHU) covering similar  process.
 
-The generated images will be saved locally. You can continue the generation process in a Discord channel to refine your desired creations, or you can use the [jobs/button](https://useapi.net/docs/api-midjourney-v3/post-midjourney-jobs-button) to automate it, following the same process as demonstrated above.
+The generated images will be saved locally. You can continue the generation process in a Discord channel to refine your desired creations, or you can use the [jobs/button](https://useapi.net/docs/api-midjourney-v3/post-midjourney-jobs-button?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to automate it, following the same process as demonstrated above.
 
 ### Conclusion
 

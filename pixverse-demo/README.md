@@ -2,33 +2,33 @@
 
 ### Introduction
 
-In this article we will show how to use the [PixVerse v2 API](https://useapi.net/docs/api-pixverse-v2) provided by [useapi.net](https://useapi.net) to generate videos. PixVerse v2 supports both **text-to-video** (t2v) and **image-to-video** (i2v) generation using the web API — no Discord bot required.
+In this article we will show how to use the [PixVerse v2 API](https://useapi.net/docs/api-pixverse-v2?utm_source=github.com&utm_medium=referral&utm_campaign=examples) provided by [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to generate videos. PixVerse v2 supports both **text-to-video** (t2v) and **image-to-video** (i2v) generation using the web API — no Discord bot required.
 
-Available models include PixVerse `v6` (the default) and the third-party models PixVerse hosts, such as Seedance 2.5 and Kling 4.0. Durations and qualities depend on the model, see [Model Capabilities](https://useapi.net/docs/api-pixverse-v2/model-capabilities).
+Available models include PixVerse `v6` (the default) and the third-party models PixVerse hosts, such as Seedance 2.6 and Kling 4.0. Durations and qualities depend on the model, see [Model Capabilities](https://useapi.net/docs/api-pixverse-v2/model-capabilities?utm_source=github.com&utm_medium=referral&utm_campaign=examples).
 
 ### Examples
 
-[videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4) (text-to-video)
+[videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4?utm_source=github.com&utm_medium=referral&utm_campaign=examples) (text-to-video)
 > A cinematic shot of a tiny hedgehog dressed in a complete astronaut suit, floating in the vastness of outer space
 
-[videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4) (image-to-video)  
+[videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4?utm_source=github.com&utm_medium=referral&utm_campaign=examples) (image-to-video)  
 Source [image](./source.jpg)
 > smiling and blinking
 
 ### Setup
 
-We will use the API provided by [useapi.net](https://useapi.net) to interact with [PixVerse](https://useapi.net/docs/api-pixverse-v2).
+We will use the API provided by [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to interact with [PixVerse](https://useapi.net/docs/api-pixverse-v2?utm_source=github.com&utm_medium=referral&utm_campaign=examples).
 
 #### Useapi.net
 
-You need a monthly [subscription](https://useapi.net/docs/subscription) to use the [useapi.net](https://useapi.net) APIs mentioned in this article.
-Follow these [steps](https://useapi.net/docs/start-here/setup-useapi) to get started and obtain your `USEAPI_TOKEN`.
+You need a monthly [subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to use the [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples) APIs mentioned in this article.
+Follow these [steps](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=examples) to get started and obtain your `USEAPI_TOKEN`.
 
 #### PixVerse
 
-Configure your PixVerse account (one-time) via [POST /accounts/email](https://useapi.net/docs/api-pixverse-v2/post-pixverse-accounts-email). When no account is specified the API randomly selects an available one. Set `PIXVERSE_EMAIL` only to pin requests to a specific account.
+Configure your PixVerse account (one-time) via [POST /accounts/email](https://useapi.net/docs/api-pixverse-v2/post-pixverse-accounts-email?utm_source=github.com&utm_medium=referral&utm_campaign=examples). When no account is specified the API randomly selects an available one. Set `PIXVERSE_EMAIL` only to pin requests to a specific account.
 
-Useapi.net provides an easy way to experiment with all API endpoints without writing any code. Check the `Try It` section at the end of each document page, such as PixVerse [videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4#try-it) or [files](https://useapi.net/docs/api-pixverse-v2/post-pixverse-files#try-it).
+Useapi.net provides an easy way to experiment with all API endpoints without writing any code. Check the `Try It` section at the end of each document page, such as PixVerse [videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4?utm_source=github.com&utm_medium=referral&utm_campaign=examples#try-it) or [files](https://useapi.net/docs/api-pixverse-v2/post-pixverse-files?utm_source=github.com&utm_medium=referral&utm_campaign=examples#try-it).
 
 For your convenience, we have published all the [source code](https://github.com/useapi/examples/tree/main/pixverse-demo) used in this article. You can choose between JavaScript and Python examples. Clone this repository locally and use it as a starting point for your experiments.
 
@@ -89,8 +89,8 @@ USEAPI_TOKEN="useapi API token" NGROK_AUTHTOKEN="ngrok authtoken" python3 ./exam
 Execute it from the command line like this: `./example.sh` and observe the magic of the API.
 
 The generated videos will be saved locally. The pipeline:
-1. For each prompt entry with `use_source_image: true`: upload `./source.jpg` via [POST /files](https://useapi.net/docs/api-pixverse-v2/post-pixverse-files) → obtain `first_frame_path`.
-2. Submit [POST /videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4) with `prompt`, `model`, `duration`, `quality`, and optionally `first_frame_path`.
+1. For each prompt entry with `use_source_image: true`: upload `./source.jpg` via [POST /files](https://useapi.net/docs/api-pixverse-v2/post-pixverse-files?utm_source=github.com&utm_medium=referral&utm_campaign=examples) → obtain `first_frame_path`.
+2. Submit [POST /videos/create](https://useapi.net/docs/api-pixverse-v2/post-pixverse-videos-create-v4?utm_source=github.com&utm_medium=referral&utm_campaign=examples) with `prompt`, `model`, `duration`, `quality`, and optionally `first_frame_path`.
 3. Receive the result via ngrok webhook; download the mp4 when `video_status_final` is `true`.
 
 ### Conclusion
