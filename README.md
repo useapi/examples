@@ -7,12 +7,12 @@ New here? Our current examples are in one repo per service. Start with the one y
 | Repository | What you can make |
 |---|---|
 | [google-flow-api](https://github.com/useapi/google-flow-api) | Veo 3.1 Lite and Omni 1.2 Flash videos, Nano Banana 3 images |
-| [muse-api](https://github.com/useapi/muse-api) | Meta Muse images and 10-second videos with sound, on the free plan too |
+| [muse-api](https://github.com/useapi/muse-api) | Meta Muse images and videos of up to 30 seconds with sound, on the free plan too |
 | [happywan-api](https://github.com/useapi/happywan-api) | HappyWan, Wan 3.0 and Happy Horse 1.1 videos, video edits |
 | [dreamina-api](https://github.com/useapi/dreamina-api) | Seedance 2.6 and 2.5 videos, Seedream and GPT Image images, speech and music |
 | [google-vids-api](https://github.com/useapi/google-vids-api) | Omni 1.2 Flash videos with talking AI avatars |
 | [kling-api](https://github.com/useapi/kling-api) | Kling 4.5 Preview and 4.0 videos, lip-sync avatars, motion control, images up to 8K |
-| [pixverse-api](https://github.com/useapi/pixverse-api) | PixVerse V7, Seedance 2.6 and Veo 3.1 videos, Midjourney images, music videos |
+| [pixverse-api](https://github.com/useapi/pixverse-api) | PixVerse V7, Seedance 2.6 and Veo 3.1 videos, Muse Image 2 and Midjourney images, music videos |
 | [mureka-api](https://github.com/useapi/mureka-api) | Mureka V9.5 songs, also in your own voice, remixes, stems and sheet music |
 | [flowmusic-api](https://github.com/useapi/flowmusic-api) | Google Flow Music songs with Lyria 4, covers, remixes and stems |
 | [minimax-api](https://github.com/useapi/minimax-api) | Hailuo 3.0 videos, songs, speech and voice cloning |
