@@ -180,6 +180,13 @@ def hasMoreJobsToRun(json_object):
     return False
 
 
+NOT_SENT = "Could not connect to the API. Nothing was sent."
+ANSWER_LOST = (
+    "No answer from the API. The job may already be running: "
+    "look in your PixVerse account before you send it again."
+)
+
+
 # POST a JSON body (Midjourney v3 / PixVerse create) or multipart files (FaceSwap v1).
 # Retries on 429 (busy / at capacity). kind is 'midjourney' | 'faceswap' | 'pixverse'.
 async def submit_payload(url, params, kind, body=None, files=None):
@@ -187,11 +194,11 @@ async def submit_payload(url, params, kind, body=None, files=None):
 
     while True:
         job = None
-        status_code = None
+        status_code = 0
         retry_count = 0
 
         async with aiohttp.ClientSession() as session:
-            while retry_count < 3:
+            while job is None:
                 try:
                     if body is not None:
                         async with session.post(
@@ -202,20 +209,24 @@ async def submit_payload(url, params, kind, body=None, files=None):
                             },
                             json=body,
                         ) as response:
-                            job = await response.json()
                             status_code = response.status
+                            job = await response.json() or {}
                     else:
                         async with session.post(
                             url, headers={"Authorization": f"Bearer {token}"}, data=files
                         ) as response:
-                            job = await response.json()
                             status_code = response.status
-                    break
-                except aiohttp.ClientConnectorError as ex:
+                            job = await response.json() or {}
+                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as ex:
                     print(f"fetch {url} failed #{retry_count}", ex)
-                    if retry_count > 1:
-                        raise
+                    never_sent = isinstance(ex, aiohttp.ClientConnectorError)
                     retry_count += 1
+                    # No connection was made, so nothing was sent: try again, up to 3 times
+                    if never_sent and retry_count < 3:
+                        continue
+                    # The request went out but the answer was lost.
+                    # The job may already run, so it is not sent again
+                    job = {"error": NOT_SENT if never_sent else ANSWER_LOST}
 
         jobid = job.get("jobid")
         video_id = job.get("video_id")

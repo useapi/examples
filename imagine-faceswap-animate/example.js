@@ -248,23 +248,27 @@ http
     })
     .listen(8081);
 
+// fetch errors that mean no connection was made
+const NOT_CONNECTED = ['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT'];
+
 const submit_payload = async (url, payload, params, kind) => {
     while (true) {
-        let response;
+        let response, job;
         let retryCount = 0;
-        // On a slow connection fetch may fail to POST a large payload, so retry up to 3 times
-        while (retryCount < 3)
+        while (!job)
             try {
                 response = await fetch(url, payload);
-                break;
+                job = await response.json() ?? {};
             } catch (ex) {
                 console.error(`fetch ${url} failed #${retryCount}`, ex);
-                if (retryCount > 1)
-                    throw ex;
-                retryCount++;
+                const neverSent = NOT_CONNECTED.includes(ex.cause?.code);
+                // No connection was made, so nothing was sent: try again, up to 3 times
+                if (neverSent && ++retryCount < 3)
+                    continue;
+                // The request went out but the answer was lost. The job may already run, so it is not sent again
+                response = { status: response?.status ?? 0 };
+                job = { error: neverSent ? 'Could not connect to the API. Nothing was sent.' : 'No answer from the API. The job may already be running: look in your PixVerse account before you send it again.' };
             }
-
-        const job = await response.json();
 
         const { jobid, video_id, status, error, errorDetails, verb } = job;
 

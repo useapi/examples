@@ -175,15 +175,30 @@ def hasMoreJobsToRun(json_object):
     return False
 
 
+NOT_SENT = "Could not connect to the API. Nothing was sent."
+ANSWER_LOST = (
+    "No answer from the API. The job may already be running: "
+    "look in your PixVerse account before you send it again."
+)
+
+
+# True when no connection was made, so the request never went out
+def not_connected(ex):
+    reason = getattr(ex.args[0], "reason", None) if ex.args else None
+    return isinstance(ex, requests.ConnectTimeout) or isinstance(
+        reason, requests.packages.urllib3.exceptions.NewConnectionError
+    )
+
+
 # POST a JSON payload to Midjourney v3 or PixVerse v2. Retries on 429 (busy/at capacity).
 async def submit_payload(url, params, body, is_pixverse=False):
     global submitted
 
     while True:
-        response = None
+        job = None
+        status_code = 0
         retry_count = 0
-        # On a slow connection the POST may fail, so retry up to 3 times
-        while retry_count < 3:
+        while job is None:
             try:
                 response = requests.post(
                     url,
@@ -193,14 +208,18 @@ async def submit_payload(url, params, body, is_pixverse=False):
                     },
                     json=body,
                 )
-                break
-            except requests.RequestException as ex:
+                status_code = response.status_code
+                job = response.json() or {}
+            except (requests.RequestException, ValueError) as ex:
                 print(f"fetch {url} failed #{retry_count}", ex)
-                if retry_count > 1:
-                    raise
+                never_sent = not_connected(ex)
                 retry_count += 1
-
-        job = response.json()
+                # No connection was made, so nothing was sent: try again, up to 3 times
+                if never_sent and retry_count < 3:
+                    continue
+                # The request went out but the answer was lost.
+                # The job may already run, so it is not sent again
+                job = {"error": NOT_SENT if never_sent else ANSWER_LOST}
 
         jobid = job.get("jobid")
         video_id = job.get("video_id")
@@ -210,12 +229,12 @@ async def submit_payload(url, params, body, is_pixverse=False):
         verb = job.get("verb")
 
         print(
-            f"{dateAsString()} ⁝ #{submitted} {verb or url} HTTP {response.status_code}",
+            f"{dateAsString()} ⁝ #{submitted} {verb or url} HTTP {status_code}",
             {jobid, video_id, status, error, errorDetails},
         )
 
         # 429 — Midjourney channel busy / all PixVerse accounts at capacity: wait and retry
-        if response.status_code == 429:
+        if status_code == 429:
             await asyncio.sleep(10)
             continue
 
@@ -224,22 +243,22 @@ async def submit_payload(url, params, body, is_pixverse=False):
                 **params.get("pixverse", {}),
                 "video_id": video_id,
                 "status": status,
-                "code": response.status_code,
+                "code": status_code,
                 "error": error or errorDetails,
             }
             # If PixVerse failed to accept the job, no webhook will arrive
-            if response.status_code != 200 and params.get("completed") is False:
+            if status_code != 200 and params.get("completed") is False:
                 params["completed"] = True
         else:
             params["jobid"] = jobid
             params["status"] = status
-            params["code"] = response.status_code
+            params["code"] = status_code
             if error:
                 params["error"] = error
             if errorDetails:
                 params["errorDetails"] = errorDetails
             # Midjourney rejected the job (596 moderation / 4xx) — mark downstream done so we don't hang
-            if response.status_code != 201:
+            if status_code != 201:
                 if "buttons" in params:
                     for _b, v in params["buttons"].items():
                         if not _b.startswith("_"):

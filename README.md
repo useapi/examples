@@ -2,6 +2,8 @@
 
 Older Node.js and Python examples for the APIs of [useapi.net](https://useapi.net?utm_source=github.com&utm_medium=referral&utm_campaign=examples), a third-party REST API for AI services. You use your own accounts at each service, and one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=examples) covers every API (as of December 2026).
 
+**New in December 2026:** the [AI Service Catalog](https://useapi.net/docs/ai-service-catalog?utm_source=github.com&utm_medium=referral&utm_campaign=examples) lists every AI model you can run through useapi.net with its inputs, limits and prices, as JSON for your code. It also tells you what a request costs before you send it. It is free and needs no API token.
+
 New here? Our current examples are in one repo per service. Start with the one you need:
 
 | Repository | What you can make |
